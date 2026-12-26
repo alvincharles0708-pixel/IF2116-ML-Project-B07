@@ -10,8 +10,8 @@ from reportlab.platypus import *
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-KELAS = "[ISI KELAS]"
-GITHUB = "[ISI TAUTAN GITHUB]"
+KELAS = "IF B Pagi"
+GITHUB = "https://github.com/alvincharles0708-pixel/IF2116-ML-Project-B07"
 
 R = Path(__file__).resolve().parents[2]
 import matplotlib
@@ -26,7 +26,7 @@ cell = ParagraphStyle("t", fontName="S", fontSize=7.8, leading=10)
 title = ParagraphStyle("j", parent=h1, fontSize=16, leading=22, alignment=1)
 story, n = [], {"t": 0, "g": 0}
 P = lambda s: story.append(Paragraph(s, body))
-H = lambda s: story.append(Paragraph(s, h1))
+H = lambda s: story.extend([CondPageBreak(6 * cm), Paragraph(s, h1)])
 def bul(items):
     for i in items: story.append(Paragraph(i, body, bulletText="•"))
 def num(x, d=3): return f"{x:,.{d}f}".replace(",", "~").replace(".", ",").replace("~", ".")
@@ -36,7 +36,7 @@ def table(judul, rows, w, ket):
               colWidths=[x * cm for x in w], repeatRows=1)
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .4, colors.HexColor("#999999")),
                            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dce6f0")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
-    story.extend([Paragraph(f"Tabel {n['t']}. {judul}", cap), t, Spacer(1, 5)]); P(ket)
+    story.extend([KeepTogether([Paragraph(f"Tabel {n['t']}. {judul}", cap), t]), Spacer(1, 5)]); P(ket)
 def fig(judul, name, ket, maxh=9.5):
     n["g"] += 1
     p = str(R / "results" / "figures" / f"{name}.png"); w, h = ImageReader(p).getSize()
@@ -50,7 +50,7 @@ table("Identitas proyek", [["Butir", "Keterangan"], ["Project ID", "B07"],
  ["Judul", "Karakteristik Tanah dan Penggunaan Lahan (Clustering)"], ["Kelas", KELAS], ["Kelompok", "11"],
  ["Anggota", "Alvin Charles Revaldo Matondang (231112443)<br/>Felix Gideon Ginting (231112074)<br/>Jordani Brema Barus (231112650)"],
  ["Dataset", "Geoportal Kabupaten Tangerang (geomaps.tangerangkab.go.id), diakses 4 November 2026"],
- ["Repository", GITHUB]], [3.5, 12.5], "Tabel ini merangkum identitas proyek dan sumber data untuk seluruh eksperimen.")
+ ["Repository", f"<link href='{GITHUB}' color='blue'>{GITHUB}</link>"]], [3.5, 12.5], "Tabel ini merangkum identitas proyek dan sumber data untuk seluruh eksperimen.")
 
 H("2. Problem Formulation")
 P("Penggunaan lahan di Kabupaten Tangerang berada pada kondisi jenis tanah, geologi, curah hujan, kelerengan, dan kemampuan lahan yang berbeda-beda. Tipologi kondisi fisik dapat menjadi bahan awal perencanaan tata ruang, misalnya untuk menandai wilayah yang memerlukan kajian kesesuaian lahan. Data tidak memiliki label tipe lahan, sehingga digunakan pendekatan <i>unsupervised learning</i> (clustering).")
@@ -133,7 +133,7 @@ P("Model final menghasilkan silhouette 0,355, CH 5.053, DB 1,329, ARI subsampel 
 p = T("profil_cluster.csv")
 table("Profil cluster (nilai dominan)", [["C", "Poligon (%)", "Curah hujan", "Lereng", "SKL", "Jenis tanah (% anggota)", "Geologi (% anggota)"]] +
  [[r.cluster, f"{r.n} ({num(r.persen,1)})", r.curah_hujan, r.kelerengan, num(r.skl,1), f"{r.jenis_tanah} ({num(p.loc[r.Index,'jenis_tanah_%'],0)}%)", f"{r.geologi} ({num(p.loc[r.Index,'geologi_%'],0)}%)"] for r in p.itertuples()],
- [.7, 2, 2.3, 1.4, 1.2, 4.8, 3.6], "Angka dalam kurung menunjukkan porsi anggota yang memiliki nilai dominan tersebut. Nilai dominan tidak berarti seluruh anggota sama; rinciannya ada di results/tables/profil_cluster.csv.")
+ [.7, 1.9, 2.3, 1.6, 1.4, 4.5, 3.6], "Angka dalam kurung menunjukkan porsi anggota yang memiliki nilai dominan tersebut. Nilai dominan tidak berarti seluruh anggota sama; rinciannya ada di results/tables/profil_cluster.csv.")
 fig("Sebaran spasial cluster", "peta_cluster", "Cluster membentuk wilayah yang berkelompok. Ini sejalan dengan layer fitur yang berupa zona luas; koordinat tidak dipakai sebagai input.", 11)
 
 H("9. Model Interpretation")
@@ -167,7 +167,7 @@ bul(["<b>Fitur kasar.</b> Hanya 229 kombinasi unik, sehingga metrik dipengaruhi 
  "<b>Model hierarkis</b> tidak memiliki fungsi prediksi untuk data baru; yang disimpan adalah model yang dilatih pada data ini."])
 
 H("11. Reproducibility")
-P(f"Repository: {GITHUB}")
+P(f"Repository: <link href='{GITHUB}' color='blue'>{GITHUB}</link>")
 table("Isi repository", [["Folder", "Isi"], ["data/", "Data mentah dan dataset gabungan"], ["notebooks/", "Sembilan notebook berurutan (01-09)"],
  ["src/", "Modul preprocessing, fitur, model, evaluasi, visualisasi"], ["experiments/", "Hasil baseline, kandidat, ablasi, dan tuning"],
  ["results/", "Gambar, tabel, evaluasi, analisis kesalahan"], ["models/", "Model final dan konfigurasinya"], ["reproducibility/", "Lingkungan, seed, konfigurasi, instruksi"]],
@@ -189,7 +189,7 @@ for i, r in enumerate(["MacQueen, J. (1967). Some methods for classification and
  "Hubert, L., & Arabie, P. (1985). Comparing partitions. Journal of Classification, 2, 193-218.",
  "Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. JMLR, 12, 2825-2830.",
  "Pemerintah Kabupaten Tangerang. Geoportal Kabupaten Tangerang. https://geomaps.tangerangkab.go.id (diakses 4 November 2026)."], 1):
-    story.append(Paragraph(f"[{i}] {r}", ParagraphStyle("r", parent=body, alignment=0)))
+    story.append(Paragraph(f"[{i}] {r}", ParagraphStyle("r", parent=body, alignment=0, fontSize=9, leading=12, spaceAfter=3)))
 
 def foot(cv, doc):
     cv.setFont("S", 8); cv.drawCentredString(A4[0] / 2, 1.2 * cm, str(doc.page))
