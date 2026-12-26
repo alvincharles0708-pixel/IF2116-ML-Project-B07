@@ -1,0 +1,8 @@
+,jenis_tanah,geologi,curah_hujan,kelerengan,morfologi,kemampuan_lahan,tutuplhn
+jenis_tanah,1.0,0.306,0.454,0.424,0.424,0.421,0.138
+geologi,0.306,1.0,0.467,0.446,0.446,0.445,0.097
+curah_hujan,0.454,0.467,1.0,0.645,0.645,0.643,0.145
+kelerengan,0.424,0.446,0.645,1.0,1.0,0.993,0.128
+morfologi,0.424,0.446,0.645,1.0,1.0,0.993,0.128
+kemampuan_lahan,0.421,0.445,0.643,0.993,0.993,1.0,0.128
+tutuplhn,0.138,0.097,0.145,0.128,0.128,0.128,1.0

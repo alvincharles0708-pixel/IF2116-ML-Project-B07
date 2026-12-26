@@ -1,0 +1,14 @@
+{
+  "model": "AgglomerativeClustering",
+  "linkage": "ward",
+  "n_clusters": 10,
+  "fitur_numerik": [
+    "curah_hujan_ord",
+    "kelerengan_ord",
+    "skl_nilai"
+  ],
+  "fitur_nominal": [
+    "jenis_tanah",
+    "geologi"
+  ]
+}
